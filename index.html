@@ -238,7 +238,7 @@ function displayStatus(row){ const category = attendanceCategory(row);
   if (category === 'late'){ const entry = formatEntryTime(row.entryTime); return entry ? `Late (${entry})` : 'Late (after 10:05 AM)'; }
   if (category === 'present' && lateAccepted(row)){ const entry = formatEntryTime(row.entryTime); return entry ? `Present (late accepted, ${entry})` : 'Present (late accepted)'; }
   return row.status || 'Unknown'; }
-function staffIdentity(row){ const name = key(row.name); if (name) return `name:${name}`; const id = key(row.id); if (id) return `id:${id}`; return ''; }
+function staffIdentity(row){ const id = key(row.id); if (id) return `id:${id}`; const name = key(row.name); if (name) return `name:${name}`; return ''; }
 function setStatus(message, error=false){ const el = $('status'); el.textContent = message; el.className = 'status'+(error?' error':''); }
 async function loadWorkbook(){
   setStatus('Loading the latest workbook…');
